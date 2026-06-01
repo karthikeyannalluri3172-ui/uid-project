@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Challengers Bengaluru | #PlayBold</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rcb-red:#CC0000;
+  --rcb-gold:#C8A84B;
+  --rcb-dark:#0A0A0A;
+  --rcb-darker:#050505;
+  --rcb-gray:#1A1A1A;
+  --rcb-light-gray:#2A2A2A;
+  --rcb-text:#E8E8E8;
+  --rcb-muted:#999;
+}
+body{background:var(--rcb-dark);color:var(--rcb-text);font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* TOP BAR */
+.top-bar{background:#000;padding:6px 0;border-bottom:1px solid #1a1a1a;}
+.top-bar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;}
+.top-bar .hashtag{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--rcb-gold);letter-spacing:2px;}
+.social-icons{display:flex;gap:14px;align-items:center;}
+.social-icons a{color:var(--rcb-muted);font-size:13px;transition:color .2s;}
+.social-icons a:hover{color:var(--rcb-gold);}
+.social-icons svg{width:16px;height:16px;fill:currentColor;}
+.app-btns{display:flex;gap:10px;align-items:center;}
+.app-btn{background:var(--rcb-light-gray);color:var(--rcb-text);padding:4px 10px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:.5px;transition:background .2s;}
+.app-btn:hover{background:var(--rcb-red);}
+
+/* NAVBAR */
+nav{background:#000;border-bottom:2px solid var(--rcb-red);position:sticky;top:0;z-index:100;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:0;}
+.logo{padding:12px 0;margin-right:30px;}
+.logo img{height:52px;}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;letter-spacing:2px;line-height:1;}
+.logo-sub{font-size:9px;color:var(--rcb-gold);letter-spacing:3px;display:block;}
+.nav-links{display:flex;align-items:center;gap:0;flex:1;}
+.nav-links a{color:var(--rcb-muted);font-size:12px;font-weight:600;letter-spacing:1px;padding:18px 14px;transition:all .2s;text-transform:uppercase;border-bottom:3px solid transparent;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--rcb-red);}
+.nav-cta{margin-left:auto;display:flex;gap:10px;}
+.btn-ticket{background:var(--rcb-red);color:#fff;padding:8px 18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:2px;transition:background .2s;}
+.btn-ticket:hover{background:#aa0000;}
+.btn-shop{background:var(--rcb-gold);color:#000;padding:8px 18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:2px;transition:background .2s;}
+.btn-shop:hover{background:#b8973d;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;}
+.hamburger span{width:24px;height:2px;background:#fff;display:block;}
+
+/* HERO */
+.hero{position:relative;height:90vh;min-height:550px;overflow:hidden;display:flex;align-items:flex-end;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg, #1a0000 0%, #0a0a0a 50%, #000d1a 100%);}
+.hero-pattern{position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-accent{position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(to left, rgba(204,0,0,0.15), transparent);}
+.hero-circle{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border:1px solid rgba(204,0,0,0.2);border-radius:50%;}
+.hero-circle2{position:absolute;right:-150px;top:50%;transform:translateY(-50%);width:700px;height:700px;border:1px solid rgba(200,168,75,0.1);border-radius:50%;}
+.hero-number{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:320px;color:rgba(204,0,0,0.08);line-height:1;user-select:none;}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 20px 80px;width:100%;}
+.hero-badge{display:inline-block;background:var(--rcb-red);color:#fff;font-size:10px;font-weight:700;letter-spacing:3px;padding:5px 14px;text-transform:uppercase;margin-bottom:16px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,10vw,130px);line-height:.9;color:#fff;margin-bottom:12px;}
+.hero-title span{color:var(--rcb-red);}
+.hero-subtitle{font-size:14px;color:var(--rcb-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:30px;font-weight:600;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--rcb-red);color:#fff;padding:14px 32px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:2px;transition:all .2s;border:2px solid var(--rcb-red);}
+.btn-primary:hover{background:transparent;color:var(--rcb-red);}
+.btn-outline{background:transparent;color:var(--rcb-gold);padding:14px 32px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:2px;border:2px solid var(--rcb-gold);transition:all .2s;}
+.btn-outline:hover{background:var(--rcb-gold);color:#000;}
+.hero-scroll{position:absolute;bottom:20px;right:20px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.5;}
+.hero-scroll span{font-size:9px;letter-spacing:2px;writing-mode:vertical-lr;color:var(--rcb-muted);}
+
+/* TICKER */
+.ticker{background:var(--rcb-red);padding:10px 0;overflow:hidden;}
+.ticker-wrap{display:flex;gap:60px;animation:ticker 30s linear infinite;width:max-content;}
+.ticker-wrap span{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;white-space:nowrap;}
+.ticker-wrap span::before{content:"★ ";color:rgba(255,255,255,.6);}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:70px 0;}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:2px;line-height:1;}
+.section-title span{color:var(--rcb-red);}
+.section-line{width:60px;height:3px;background:var(--rcb-red);margin-top:8px;}
+.view-all{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rcb-gold);border-bottom:1px solid var(--rcb-gold);padding-bottom:2px;transition:color .2s;}
+.view-all:hover{color:#fff;border-color:#fff;}
+
+/* NEWS GRID */
+.news-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:2px;}
+.news-main{position:relative;overflow:hidden;aspect-ratio:16/10;}
+.news-card{position:relative;overflow:hidden;aspect-ratio:16/9;cursor:pointer;}
+.news-card-small{aspect-ratio:16/9;}
+.news-img{width:100%;height:100%;object-fit:cover;background:var(--rcb-gray);transition:transform .4s;}
+.news-card:hover .news-img,.news-main:hover .news-img{transform:scale(1.05);}
+.news-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.3) 60%, transparent 100%);}
+.news-content{position:absolute;bottom:0;left:0;right:0;padding:20px;}
+.news-tag{display:inline-block;background:var(--rcb-red);color:#fff;font-size:9px;font-weight:700;letter-spacing:2px;padding:3px 8px;text-transform:uppercase;margin-bottom:8px;}
+.news-title{font-weight:700;font-size:15px;line-height:1.3;color:#fff;}
+.news-main .news-title{font-size:22px;}
+.news-date{font-size:11px;color:var(--rcb-muted);margin-top:6px;}
+.side-news{display:grid;grid-template-rows:1fr 1fr;gap:2px;}
+
+/* IPL STANDINGS */
+.standings-bg{background:var(--rcb-gray);}
+.standings-table{width:100%;border-collapse:collapse;}
+.standings-table th{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rcb-muted);padding:12px 16px;text-align:left;border-bottom:1px solid var(--rcb-light-gray);}
+.standings-table td{padding:12px 16px;font-size:13px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.05);}
+.standings-table tr:hover td{background:rgba(204,0,0,.05);}
+.standings-table tr.highlight td{background:rgba(204,0,0,.1);}
+.team-cell{display:flex;align-items:center;gap:10px;}
+.team-dot{width:8px;height:8px;border-radius:50%;background:var(--rcb-red);}
+.team-dot.other{background:var(--rcb-muted);}
+.qual{background:rgba(204,0,0,.2);color:var(--rcb-red);font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px;margin-left:6px;}
+
+/* SQUAD */
+.squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
+.player-card{position:relative;background:var(--rcb-gray);overflow:hidden;cursor:pointer;transition:transform .2s;}
+.player-card:hover{transform:translateY(-4px);}
+.player-img-wrap{aspect-ratio:3/4;background:linear-gradient(135deg,#1a0000,#0a0a0a);position:relative;overflow:hidden;}
+.player-img-placeholder{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+.player-silhouette{width:75%;opacity:.15;fill:#fff;}
+.player-number{position:absolute;top:10px;right:12px;font-family:'Bebas Neue',sans-serif;font-size:42px;color:rgba(204,0,0,.4);line-height:1;}
+.player-info{padding:14px;}
+.player-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;line-height:1;}
+.player-role{font-size:10px;color:var(--rcb-muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+.player-country{font-size:11px;color:var(--rcb-gold);margin-top:4px;}
+.player-card-bar{height:3px;background:var(--rcb-red);position:absolute;bottom:0;left:0;right:0;transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.player-card:hover .player-card-bar{transform:scaleX(1);}
+
+/* FIXTURES */
+.fixtures-list{display:flex;flex-direction:column;gap:2px;}
+.fixture-item{background:var(--rcb-gray);padding:20px 24px;display:flex;align-items:center;gap:20px;transition:background .2s;cursor:pointer;}
+.fixture-item:hover{background:var(--rcb-light-gray);}
+.fixture-date{text-align:center;min-width:50px;}
+.fixture-date .day{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;line-height:1;}
+.fixture-date .month{font-size:10px;color:var(--rcb-muted);letter-spacing:2px;text-transform:uppercase;}
+.fixture-divider{width:1px;height:40px;background:var(--rcb-light-gray);}
+.fixture-teams{flex:1;display:flex;align-items:center;gap:16px;}
+.team-name{font-weight:700;font-size:16px;color:#fff;}
+.vs{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--rcb-red);}
+.fixture-meta{text-align:right;}
+.fixture-venue{font-size:11px;color:var(--rcb-muted);letter-spacing:1px;}
+.fixture-time{font-size:13px;font-weight:700;color:var(--rcb-gold);margin-top:3px;}
+.fixture-badge{background:var(--rcb-red);color:#fff;font-size:9px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:2px;text-transform:uppercase;width:fit-content;}
+.fixture-badge.won{background:#1a5c1a;}
+.fixture-badge.lost{background:#5c1a1a;}
+
+/* STATS STRIP */
+.stats-strip{background:var(--rcb-red);padding:40px 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.2);}
+.stat-box{background:var(--rcb-red);padding:30px 20px;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:60px;color:#fff;line-height:1;}
+.stat-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:4px;}
+
+/* FOOTER */
+footer{background:#000;border-top:2px solid var(--rcb-red);padding:50px 0 20px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand .logo-text{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;letter-spacing:2px;}
+.footer-brand p{font-size:12px;color:var(--rcb-muted);line-height:1.8;margin-top:12px;max-width:220px;}
+.footer-social{display:flex;gap:10px;margin-top:16px;}
+.footer-social a{width:34px;height:34px;background:var(--rcb-light-gray);display:flex;align-items:center;justify-content:center;border-radius:2px;transition:background .2s;color:var(--rcb-muted);}
+.footer-social a:hover{background:var(--rcb-red);color:#fff;}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--rcb-gold);margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col ul li a{font-size:12px;color:var(--rcb-muted);transition:color .2s;letter-spacing:.5px;}
+.footer-col ul li a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid var(--rcb-light-gray);padding-top:20px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:11px;color:var(--rcb-muted);}
+.footer-bottom a{color:var(--rcb-muted);font-size:11px;transition:color .2s;}
+.footer-bottom a:hover{color:var(--rcb-gold);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .news-grid{grid-template-columns:1fr 1fr;}
+  .news-main{grid-column:1/-1;}
+  .side-news{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .squad-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+}
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-cta{display:none;}
+  .hero-title{font-size:clamp(48px,14vw,80px);}
+  .hero-number{font-size:180px;}
+  .news-grid{grid-template-columns:1fr;}
+  .side-news{grid-template-columns:1fr;}
+  .fixture-teams{flex-direction:column;gap:6px;align-items:flex-start;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="hashtag">#PlayBold</span>
+    <div class="social-icons">
+      <a href="#" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" title="Twitter/X">
+        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+      </a>
+      <a href="#" title="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg>
+      </a>
+    </div>
+    <div class="app-btns">
+      <a href="#" class="app-btn">▶ Google Play</a>
+      <a href="#" class="app-btn"> App Store</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-text">RCB
+        <span class="logo-sub">Royal Challengers Bengaluru</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#news">News</a>
+      <a href="#">RCB TV</a>
+      <a href="#squad">Team</a>
+      <a href="#fixtures">Fixtures</a>
+      <a href="#">RCB Bar & Cafe</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-ticket">Buy Tickets</a>
+      <a href="#" class="btn-shop">Shop</a>
+    </div>
+    <div class="hamburger" onclick="this.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-number">18</div>
+  <div class="hero-content">
+    <div class="hero-badge">IPL 2025 · Season 18</div>
+    <h1 class="hero-title">Play<br><span>Bold</span></h1>
+    <p class="hero-subtitle">Royal Challengers Bengaluru</p>
+    <div class="hero-actions">
+      <a href="#fixtures" class="btn-primary">View Fixtures</a>
+      <a href="#squad" class="btn-outline">Meet the Squad</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-wrap">
+    <span>Virat Kohli</span>
+    <span>Rajat Patidar</span>
+    <span>Faf du Plessis</span>
+    <span>Glenn Maxwell</span>
+    <span>Mohammed Siraj</span>
+    <span>Dinesh Karthik</span>
+    <span>Harshal Patel</span>
+    <span>Josh Hazlewood</span>
+    <span>IPL 2025</span>
+    <span>Virat Kohli</span>
+    <span>Rajat Patidar</span>
+    <span>Faf du Plessis</span>
+    <span>Glenn Maxwell</span>
+    <span>Mohammed Siraj</span>
+    <span>Dinesh Karthik</span>
+    <span>Harshal Patel</span>
+    <span>Josh Hazlewood</span>
+    <span>IPL 2025</span>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section id="news" style="background:var(--rcb-darker);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Latest <span>News</span></div>
+        <div class="section-line"></div>
+      </div>
+      <a href="#" class="view-all">View All News →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-main">
+        <div class="news-img" style="width:100%;height:100%;background:linear-gradient(135deg,#1a0000,#0d0d2b);display:flex;align-items:center;justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(204,0,0,0.4)" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="news-overlay"></div>
+        <div class="news-content">
+          <span class="news-tag">Match Report</span>
+          <div class="news-title">RCB Clinch Thrilling Victory in Last-Over Finish at Chinnaswamy Stadium</div>
+          <div class="news-date">14 May 2025</div>
+        </div>
+      </div>
+      <div class="side-news">
+        <div class="news-card news-card-small">
+          <div class="news-img" style="width:100%;height:100%;background:linear-gradient(135deg,#0d1a0d,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="rgba(200,168,75,0.4)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="news-overlay"></div>
+          <div class="news-content">
+            <span class="news-tag">Player News</span>
+            <div class="news-title">Kohli Becomes First to Score 8000 IPL Runs</div>
+            <div class="news-date">12 May 2025</div>
+          </div>
+        </div>
+        <div class="news-card news-card-small">
+          <div class="news-img" style="width:100%;height:100%;background:linear-gradient(135deg,#0d0d1a,#1a0000);display:flex;align-items:center;justify-content:center;">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="rgba(204,0,0,0.4)" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="news-overlay"></div>
+          <div class="news-content">
+            <span class="news-tag">Preview</span>
+            <div class="news-title">RCB vs MI — Battle of Giants at Wankhede</div>
+            <div class="news-date">11 May 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">17</div>
+        <div class="stat-label">IPL Seasons</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Finals Appearances</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8000+</div>
+        <div class="stat-label">Kohli IPL Runs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">11</div>
+        <div class="stat-label">Wins This Season</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IPL STANDINGS -->
+<section style="background:var(--rcb-dark);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Points <span>Table</span></div>
+        <div class="section-line"></div>
+      </div>
+      <a href="#" class="view-all">Full Table →</a>
+    </div>
+    <table class="standings-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Team</th>
+          <th>P</th>
+          <th>W</th>
+          <th>L</th>
+          <th>NRR</th>
+          <th>Pts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><div class="team-cell"><span class="team-dot other"></span>MI</div></td><td>14</td><td>10</td><td>4</td><td>+0.84</td><td>20</td></tr>
+        <tr class="highlight"><td>2</td><td><div class="team-cell"><span class="team-dot"></span>RCB <span class="qual">Q</span></div></td><td>14</td><td>9</td><td>5</td><td>+0.61</td><td>18</td></tr>
+        <tr><td>3</td><td><div class="team-cell"><span class="team-dot other"></span>CSK</div></td><td>14</td><td>8</td><td>6</td><td>+0.43</td><td>16</td></tr>
+        <tr><td>4</td><td><div class="team-cell"><span class="team-dot other"></span>KKR</div></td><td>14</td><td>8</td><td>6</td><td>+0.31</td><td>16</td></tr>
+        <tr><td>5</td><td><div class="team-cell"><span class="team-dot other"></span>DC</div></td><td>14</td><td>7</td><td>7</td><td>+0.12</td><td>14</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SQUAD -->
+<section id="squad" style="background:var(--rcb-darker);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">The <span>Squad</span></div>
+        <div class="section-line"></div>
+      </div>
+      <a href="#" class="view-all">Full Squad →</a>
+    </div>
+    <div class="squad-grid">
+      <!-- Players -->
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">18</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/2.png" alt="Virat" width="180px" height="180">
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Virat Kohli</div>
+          <div class="player-role">Batter</div>
+          <div class="player-country">🇮🇳 India</div>
+        </div>
+        <div class="player-card-bar"></div> 
+      </div>
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">13</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/200.png" alt ="Devdutt Paddikal" width="180px" height="180px">
+         </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Devdutt Padikkal</div>
+          <div class="player-role">Batter</div>
+          <div class="player-country">🇿🇦 South Africa</div>
+        </div>
+        <div class="player-card-bar"></div>
+      </div>
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">5</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/597.png" alt="Rapa" width="180px" height ="180px">
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Rajat Patidar</div>
+          <div class="player-role">All-Rounder</div>
+          <div class="player-country">🇦🇺 Australia</div>
+        </div>
+        <div class="player-card-bar"></div>
+      </div>
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">73</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/1220.png" alt="phil" width="180px" height= "180px">
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Phil Salt</div>
+          <div class="player-role">Bowler</div>
+          <div class="player-country">🇮🇳 India</div>
+        </div>
+        <div class="player-card-bar"></div>
+      </div>
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">6</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/1000.png" alt="phil" width="180px" height= "180px">
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Jitesh Sharma</div>
+          <div class="player-role">Batter</div>
+          <div class="player-country">🇮🇳 India</div>
+        </div>
+        <div class="player-card-bar"></div>
+      </div>
+      <div class="player-card">
+        <div class="player-img-wrap">
+          <div class="player-number">41</div>
+          <div class="player-img-placeholder">
+            <img src="https://documents.iplt20.com/ipl/IPLHeadshot2026/3372.png" alt="cox" width = "180px" height = "180px">
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="player-name">Jordan Cox</div>
+          <div class="player-role">Wicket-Keeper</div>
+          <div class="player-country">🇮🇳 India</div>
+        </div>
+        <div class="player-card-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXTURES -->
+<section id="fixtures" style="background:var(--rcb-dark);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Upcoming <span>Fixtures</span></div>
+        <div class="section-line"></div>
+      </div>
+      <a href="#" class="view-all">Full Schedule →</a>
+    </div>
+    <div class="fixtures-list">
+      <div class="fixture-item">
+        <div class="fixture-date"><div class="day">18</div><div class="month">MAY</div></div>
+        <div class="fixture-divider"></div>
+        <div class="fixture-teams">
+          <span class="team-name">RCB</span>
+          <span class="vs">VS</span>
+          <span class="team-name">MI</span>
+        </div>
+        <div class="fixture-meta">
+          <div class="fixture-venue">Wankhede Stadium, Mumbai</div>
+          <div class="fixture-time">7:30 PM IST</div>
+          <a href="#" class="btn-ticket" style="font-size:10px;padding:5px 12px;display:inline-block;margin-top:6px;">Buy Tickets</a>
+        </div>
+      </div>
+      <div class="fixture-item">
+        <div class="fixture-date"><div class="day">22</div><div class="month">MAY</div></div>
+        <div class="fixture-divider"></div>
+        <div class="fixture-teams">
+          <span class="team-name">RCB</span>
+          <span class="vs">VS</span>
+          <span class="team-name">CSK</span>
+        </div>
+        <div class="fixture-meta">
+          <div class="fixture-venue">M. Chinnaswamy Stadium, Bengaluru</div>
+          <div class="fixture-time">7:30 PM IST</div>
+          <a href="#" class="btn-ticket" style="font-size:10px;padding:5px 12px;display:inline-block;margin-top:6px;">Buy Tickets</a>
+        </div>
+      </div>
+      <div class="fixture-item">
+        <div class="fixture-date"><div class="day">10</div><div class="month">MAY</div></div>
+        <div class="fixture-divider"></div>
+        <div class="fixture-teams">
+          <span class="team-name">RCB</span>
+          <span class="vs">VS</span>
+          <span class="team-name">KKR</span>
+        </div>
+        <div class="fixture-meta">
+          <div class="fixture-venue">Eden Gardens, Kolkata</div>
+          <div class="fixture-time">Completed</div>
+          <span class="fixture-badge won">WON by 6 wkts</span>
+        </div>
+      </div>
+      <div class="fixture-item">
+        <div class="fixture-date"><div class="day">06</div><div class="month">MAY</div></div>
+        <div class="fixture-divider"></div>
+        <div class="fixture-teams">
+          <span class="team-name">RCB</span>
+          <span class="vs">VS</span>
+          <span class="team-name">DC</span>
+        </div>
+        <div class="fixture-meta">
+          <div class="fixture-venue">M. Chinnaswamy Stadium, Bengaluru</div>
+          <div class="fixture-time">Completed</div>
+          <span class="fixture-badge lost">LOST by 4 runs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">RCB</div>
+        <p>Royal Challengers Bengaluru — One of the founding franchises of the Indian Premier League. We Play Bold.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" title="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="#" title="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#CC0000"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#">RCB TV</a></li>
+          <li><a href="#squad">Team</a></li>
+          <li><a href="#fixtures">Fixtures</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#">RCB Bar & Cafe</a></li>
+          <li><a href="#">Photos</a></li>
+          <li><a href="#">Go Green</a></li>
+          <li><a href="#">Digital Day</a></li>
+          <li><a href="#">Sports Report</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop & Tickets</h4>
+        <ul>
+          <li><a href="#">Buy Tickets</a></li>
+          <li><a href="#">Merchandise</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" >
+      <p>© 2025 Royal Challengers Bengaluru. All rights reserved. | Clone made for UID Assignment</p>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
